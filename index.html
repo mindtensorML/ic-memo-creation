@@ -101,7 +101,8 @@
         min-height: 200px;
     }
     .diagram-wrapper .mermaid { min-width: fit-content; }
-    .diagram-wrapper svg { max-width: none !important; }
+    .diagram-wrapper svg { max-width: none !important; transform-origin: top left; }
+    .diagram-wrapper.fitted { overflow: hidden; }
     .diagram-actions {
         display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end;
     }
@@ -2218,6 +2219,26 @@ flowchart TD
         const tabBtns = document.querySelectorAll('.tab-btn');
         const tabContents = document.querySelectorAll('.tab-content');
 
+        function fitDiagram(idx) {
+            const wrapper = document.querySelector(`[data-diagram-idx="${idx}"]`);
+            if (!wrapper) return;
+            const svg = wrapper.querySelector('svg');
+            if (!svg) return;
+            // Reset any previous scaling to measure natural size
+            svg.style.transform = '';
+            wrapper.style.height = '';
+            wrapper.classList.remove('fitted');
+            const svgW = svg.getBoundingClientRect().width;
+            const containerW = wrapper.clientWidth - 32; // account for padding
+            if (svgW > 0 && containerW > 0 && svgW > containerW) {
+                const ratio = Math.max(0.3, containerW / svgW); // floor at 30%
+                svg.style.transform = `scale(${ratio})`;
+                const svgH = svg.getBoundingClientRect().height / ratio; // natural height
+                wrapper.style.height = (svgH * ratio + 32) + 'px';
+                wrapper.classList.add('fitted');
+            }
+        }
+
         async function renderDiagram(idx) {
             if (rendered.has(idx)) return;
             rendered.add(idx);
@@ -2229,6 +2250,8 @@ flowchart TD
                 if (placeholder) {
                     placeholder.innerHTML = svg;
                 }
+                // Auto-fit diagram to container width
+                requestAnimationFrame(() => fitDiagram(idx));
             } catch (e) {
                 if (placeholder) {
                     placeholder.innerHTML = '<p style="color:#c00;padding:20px;">Diagram rendering failed. Try refreshing.</p>';
@@ -2236,6 +2259,11 @@ flowchart TD
                 console.error('Mermaid render error for tab', idx, e);
             }
         }
+
+        // Re-fit diagrams on window resize
+        window.addEventListener('resize', () => {
+            rendered.forEach(idx => fitDiagram(idx));
+        });
 
         function switchTab(tabId) {
             tabBtns.forEach(b => b.classList.remove('active'));
@@ -2284,6 +2312,7 @@ flowchart TD
             const svg = wrapper?.querySelector('svg');
             if (!svg) return;
             const clone = svg.cloneNode(true);
+            clone.style.transform = '';  // reset fit-to-container scaling
             clone.style.background = '#fff';
             clone.style.borderRadius = '8px';
             clone.style.padding = '16px';
