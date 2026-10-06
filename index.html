@@ -228,6 +228,8 @@
 
 </head>
 <body>
+<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:13px;line-height:1.45;background:#f6f7f9;color:#1f2933;border-bottom:1px solid #d9dde3;padding:10px 16px;"><div style="font-weight:600">Which of the 231 tasks behind an infrastructure IC memo a model can do alone, which need human review, and which stay with people.</div><div style="color:#52606d;margin-top:2px">By Caesar Rana, CFA. Built at SpaceXAI and shared with permission. <a href="https://mindtensorml.github.io/" style="color:#1d4e89">See all process maps</a></div></div>
+
     
     <section class="hero">
         <h1>IC Memo Production Pipeline &mdash; Surgical Model</h1>
@@ -235,7 +237,7 @@
 
         <div class="stat-boxes">
             <div class="stat-box"><span class="num">231</span><span class="label">Tasks</span></div>
-            <div class="stat-box"><span class="num">23</span><span class="label">Decisions</span></div>
+            <div class="stat-box"><span class="num">27</span><span class="label">Decision Points</span></div>
             <div class="stat-box"><span class="num">7</span><span class="label">Sync Points</span></div>
             <div class="stat-box"><span class="num">4</span><span class="label">Pipelines</span></div>
             <div class="stat-box"><span class="num">~155-195</span><span class="label">Active / Deal</span></div>
@@ -244,16 +246,18 @@
         <div class="stacked-bar-container">
             <h3>LLM Capability Distribution</h3>
             <div class="stacked-bar">
-                <div class="seg g" style="width:63%">GREEN 145</div>
-                <div class="seg y" style="width:21%">YELLOW 49</div>
-                <div class="seg r" style="width:6%">RED 14</div>
-                <div class="seg d" style="width:10%">DECISION 23</div>
+                <div class="seg g" style="width:37%">LLM 85</div>
+                <div class="seg y" style="width:35%">HYBRID 82</div>
+                <div class="seg r" style="width:6%">14</div>
+                <div class="seg d" style="width:12%">27</div>
+                <div class="seg" style="width:10%;background:#ECEFF1">23</div>
             </div>
             <div class="bar-legend">
-                <span><span class="dot" style="background:#C8E6C9"></span>Fully LLM-Capable (63%)</span>
-                <span><span class="dot" style="background:#FFF9C4"></span>Hybrid (21%)</span>
-                <span><span class="dot" style="background:#FFCDD2"></span>Human-Only (6%)</span>
-                <span><span class="dot" style="background:#E1BEE7"></span>Decision Gate (10%)</span>
+                <span><span class="dot" style="background:#C8E6C9"></span>Fully LLM-Capable, 85 (37%)</span>
+                <span><span class="dot" style="background:#FFF9C4"></span>Hybrid, LLM drafts and a person checks, 82 (35%)</span>
+                <span><span class="dot" style="background:#FFCDD2"></span>Human-Only, 14 (6%)</span>
+                <span><span class="dot" style="background:#E1BEE7"></span>Decision Points, 27 (12%)</span>
+                <span><span class="dot" style="background:#ECEFF1"></span>Skip Paths, 23 (10%)</span>
             </div>
         </div>
 
@@ -262,16 +266,15 @@
                 <h3>Task Type Breakdown</h3>
                 <svg viewBox="0 0 180 180" width="180" height="180" xmlns="http://www.w3.org/2000/svg">
         <circle cx="90" cy="90" r="70" fill="none" stroke="#eee" stroke-width="24" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#4CAF50" stroke-width="24" stroke-dasharray="163.7 276.1" stroke-dashoffset="0.0" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#FFC107" stroke-width="24" stroke-dasharray="154.2 285.6" stroke-dashoffset="-163.7" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#CE93D8" stroke-width="24" stroke-dasharray="43.8 396.0" stroke-dashoffset="-318.0" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#EF9A9A" stroke-width="24" stroke-dasharray="43.8 396.0" stroke-dashoffset="-361.8" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#FF7043" stroke-width="24" stroke-dasharray="26.7 413.2" stroke-dashoffset="-405.6" />
-        <circle cx="90" cy="90" r="70" fill="none" stroke="#26A69A" stroke-width="24" stroke-dasharray="7.6 432.2" stroke-dashoffset="-432.2" />
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#4CAF50" stroke-width="24" stroke-dasharray="161.8 278.0" stroke-dashoffset="0.0" />
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#FFC107" stroke-width="24" stroke-dasharray="156.1 283.7" stroke-dashoffset="-161.8" />
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#CE93D8" stroke-width="24" stroke-dasharray="51.4 388.4" stroke-dashoffset="-317.9" />
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#EF9A9A" stroke-width="24" stroke-dasharray="43.8 396.0" stroke-dashoffset="-369.3" />
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#FF7043" stroke-width="24" stroke-dasharray="26.7 413.1" stroke-dashoffset="-413.1" />
         <text x="90" y="84" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">231</text>
         <text x="90" y="102" text-anchor="middle" font-size="9" fill="rgba(255,255,255,0.8)">TASKS</text>
     </svg>
-                <div class="donut-legend"><span><span class="dot" style="background:#4CAF50"></span>Action 86</span> <span><span class="dot" style="background:#FFC107"></span>Verify 81</span> <span><span class="dot" style="background:#CE93D8"></span>Decision 23</span> <span><span class="dot" style="background:#EF9A9A"></span>Skip 23</span> <span><span class="dot" style="background:#FF7043"></span>Handoff 14</span> <span><span class="dot" style="background:#26A69A"></span>Sync 4</span></div>
+                <div class="donut-legend"><span><span class="dot" style="background:#4CAF50"></span>Action 85</span> <span><span class="dot" style="background:#FFC107"></span>Verify 82</span> <span><span class="dot" style="background:#CE93D8"></span>Decision 27</span> <span><span class="dot" style="background:#EF9A9A"></span>Skip 23</span> <span><span class="dot" style="background:#FF7043"></span>Handoff and sign-off 14</span></div>
             </div>
         </div>
     </section>
@@ -1992,7 +1995,6 @@ flowchart TD
             <div class="summary-card reveal">
                 <h3>LLM Capability by Pipeline</h3>
                 <div class="bar-chart">
-                    
             <div class="bar-row">
                 <span class="bar-label">Intake & Triage</span>
                 <div class="bar-track">
@@ -2000,19 +2002,28 @@ flowchart TD
                         <div class="seg g" style="width:53%">8</div>
                         <div class="seg y" style="width:33%">5</div>
                         <div class="seg r" style="width:13%">2</div>
-                        <div class="seg d" style="width:1%">0</div>
                     </div>
                 </div>
                 <span class="bar-value">15</span>
             </div>
             <div class="bar-row">
+                <span class="bar-label">Workstream Routing</span>
+                <div class="bar-track">
+                    <div class="pipeline-bar" style="width:100%">
+                        <div class="seg d" style="width:100%">4</div>
+                    </div>
+                </div>
+                <span class="bar-value">4</span>
+            </div>
+            <div class="bar-row">
                 <span class="bar-label">Legal</span>
                 <div class="bar-track">
                     <div class="pipeline-bar" style="width:100%">
-                        <div class="seg g" style="width:39%">18</div>
-                        <div class="seg y" style="width:26%">12</div>
+                        <div class="seg g" style="width:35%">16</div>
+                        <div class="seg y" style="width:35%">16</div>
                         <div class="seg r" style="width:4%">2</div>
-                        <div class="seg d" style="width:31%">6</div>
+                        <div class="seg d" style="width:13%">6</div>
+                        <div class="seg" style="width:13%;background:#ECEFF1">6</div>
                     </div>
                 </div>
                 <span class="bar-value">46</span>
@@ -2021,22 +2032,24 @@ flowchart TD
                 <span class="bar-label">Financial</span>
                 <div class="bar-track">
                     <div class="pipeline-bar" style="width:100%">
-                        <div class="seg g" style="width:45%">25</div>
-                        <div class="seg y" style="width:25%">14</div>
-                        <div class="seg r" style="width:5%">3</div>
-                        <div class="seg d" style="width:25%">6</div>
+                        <div class="seg g" style="width:37%">20</div>
+                        <div class="seg y" style="width:37%">20</div>
+                        <div class="seg r" style="width:4%">2</div>
+                        <div class="seg d" style="width:11%">6</div>
+                        <div class="seg" style="width:11%;background:#ECEFF1">6</div>
                     </div>
                 </div>
-                <span class="bar-value">56</span>
+                <span class="bar-value">54</span>
             </div>
             <div class="bar-row">
                 <span class="bar-label">Technical & ESG</span>
                 <div class="bar-track">
                     <div class="pipeline-bar" style="width:100%">
                         <div class="seg g" style="width:36%">18</div>
-                        <div class="seg y" style="width:24%">12</div>
+                        <div class="seg y" style="width:36%">18</div>
                         <div class="seg r" style="width:4%">2</div>
-                        <div class="seg d" style="width:36%">6</div>
+                        <div class="seg d" style="width:12%">6</div>
+                        <div class="seg" style="width:12%;background:#ECEFF1">6</div>
                     </div>
                 </div>
                 <span class="bar-value">50</span>
@@ -2045,13 +2058,14 @@ flowchart TD
                 <span class="bar-label">Commercial</span>
                 <div class="bar-track">
                     <div class="pipeline-bar" style="width:100%">
-                        <div class="seg g" style="width:31%">14</div>
-                        <div class="seg y" style="width:22%">10</div>
-                        <div class="seg r" style="width:4%">2</div>
-                        <div class="seg d" style="width:43%">5</div>
+                        <div class="seg g" style="width:35%">15</div>
+                        <div class="seg y" style="width:37%">16</div>
+                        <div class="seg r" style="width:5%">2</div>
+                        <div class="seg d" style="width:12%">5</div>
+                        <div class="seg" style="width:12%;background:#ECEFF1">5</div>
                     </div>
                 </div>
-                <span class="bar-value">45</span>
+                <span class="bar-value">43</span>
             </div>
             <div class="bar-row">
                 <span class="bar-label">Integration</span>
@@ -2060,7 +2074,6 @@ flowchart TD
                         <div class="seg g" style="width:42%">8</div>
                         <div class="seg y" style="width:37%">7</div>
                         <div class="seg r" style="width:21%">4</div>
-                        <div class="seg d" style="width:0%">0</div>
                     </div>
                 </div>
                 <span class="bar-value">19</span>
@@ -2071,33 +2084,33 @@ flowchart TD
                     <span><span class="dot" style="background:#FFF9C4"></span>Yellow</span>
                     <span><span class="dot" style="background:#FFCDD2"></span>Red</span>
                     <span><span class="dot" style="background:#E1BEE7"></span>Decision</span>
+                    <span><span class="dot" style="background:#ECEFF1"></span>Skip</span>
                 </div>
             </div>
 
             <div class="summary-card reveal">
                 <h3>Task Type Distribution</h3>
                 <div class="bar-chart">
-                    
             <div class="bar-row">
                 <span class="bar-label">Action</span>
                 <div class="bar-track">
-                    <div class="bar-fill" style="width:100%;background:#4CAF50">86</div>
+                    <div class="bar-fill" style="width:100%;background:#4CAF50">85</div>
                 </div>
-                <span class="bar-value">86</span>
+                <span class="bar-value">85</span>
             </div>
             <div class="bar-row">
                 <span class="bar-label">Verify</span>
                 <div class="bar-track">
-                    <div class="bar-fill" style="width:94%;background:#FFC107">81</div>
+                    <div class="bar-fill" style="width:96%;background:#FFC107">82</div>
                 </div>
-                <span class="bar-value">81</span>
+                <span class="bar-value">82</span>
             </div>
             <div class="bar-row">
                 <span class="bar-label">Decision</span>
                 <div class="bar-track">
-                    <div class="bar-fill" style="width:27%;background:#CE93D8">23</div>
+                    <div class="bar-fill" style="width:32%;background:#CE93D8">27</div>
                 </div>
-                <span class="bar-value">23</span>
+                <span class="bar-value">27</span>
             </div>
             <div class="bar-row">
                 <span class="bar-label">Skip</span>
@@ -2107,18 +2120,11 @@ flowchart TD
                 <span class="bar-value">23</span>
             </div>
             <div class="bar-row">
-                <span class="bar-label">Handoff</span>
+                <span class="bar-label">Handoff and sign-off</span>
                 <div class="bar-track">
                     <div class="bar-fill" style="width:16%;background:#FF7043">14</div>
                 </div>
                 <span class="bar-value">14</span>
-            </div>
-            <div class="bar-row">
-                <span class="bar-label">Sync</span>
-                <div class="bar-track">
-                    <div class="bar-fill" style="width:5%;background:#26A69A">4</div>
-                </div>
-                <span class="bar-value">4</span>
             </div>
                 </div>
             </div>
@@ -2126,13 +2132,14 @@ flowchart TD
             <div class="summary-card reveal">
                 <h3>Automation Opportunity</h3>
                 <div style="text-align:center;padding:16px 0;">
-                    <div style="font-size:3rem;font-weight:700;color:#006064;">76%</div>
-                    <div style="color:#666;font-size:0.9rem;">Estimated automatable tasks</div>
+                    <div style="font-size:3rem;font-weight:700;color:#006064;">72%</div>
+                    <div style="color:#666;font-size:0.9rem;">of tasks are LLM-led (167 of 231), done by the model alone or drafted by it for a human check</div>
                     <div style="margin-top:20px;font-size:0.85rem;color:#555;text-align:left;line-height:1.8;">
-                        <strong>GREEN tasks (145):</strong> Fully automatable with LLM extraction + verification<br>
-                        <strong>YELLOW tasks (49):</strong> ~60% automatable, human review for edge cases<br>
-                        <strong>RED tasks (14):</strong> Require human judgment, physical access, or sign-off<br>
-                        <strong>DECISION gates (23):</strong> Automated with IN-12 profile + evidence override
+                        <strong>GREEN tasks (85):</strong> Extract, analyze and draft. Fully LLM-capable<br>
+                        <strong>YELLOW tasks (82):</strong> Verify, cross-check and fact-check. LLM drafts, a person reviews edge cases<br>
+                        <strong>RED tasks (14):</strong> Data room custody, appendices, handoffs, final merge and sign-off<br>
+                        <strong>DECISION points (27):</strong> Answered from the IN-12 transaction profile, with evidence override<br>
+                        <strong>SKIP paths (23):</strong> Record why a track does not apply to this deal
                     </div>
                 </div>
             </div>
@@ -2141,7 +2148,7 @@ flowchart TD
                 <h3>Manual-Only Tasks (RED — 14 tasks)</h3>
                 <table class="red-table">
                     <thead><tr><th>Task ID</th><th>Description</th><th>Pipeline</th></tr></thead>
-                    <tbody><tr><td><strong>IN-01</strong></td><td>Receive & Secure VDR Access</td><td>Intake</td></tr><tr><td><strong>IN-15</strong></td><td>Distribute Transaction Profile to All Pipelines</td><td>Intake</td></tr><tr><td><strong>L-33</strong></td><td>Prepare Legal & Regulatory Appendices</td><td>Legal</td></tr><tr><td><strong>L-34</strong></td><td>Hand Off Legal Draft + Appendices to Integration</td><td>Legal</td></tr><tr><td><strong>F-41</strong></td><td>Prepare Financial Appendices</td><td>Financial</td></tr><tr><td><strong>F-42</strong></td><td>Hand Off Financial Drafts + Appendices</td><td>Financial</td></tr><tr><td><strong>SP-6</strong></td><td>Hand Returns Analysis to Integration</td><td>Financial</td></tr><tr><td><strong>T-37</strong></td><td>Prepare Operational & ESG Appendices</td><td>Technical</td></tr><tr><td><strong>T-38</strong></td><td>Hand Off Technical Drafts + Appendices</td><td>Technical</td></tr><tr><td><strong>C-32</strong></td><td>Prepare Commercial Handoff Package</td><td>Commercial</td></tr><tr><td><strong>C-33</strong></td><td>Hand Off Commercial Drafts to Integration</td><td>Commercial</td></tr><tr><td><strong>I-07</strong></td><td>Merge All Sections into Single Document</td><td>Integration</td></tr><tr><td><strong>I-14</strong></td><td>Integrate Appendices & Finalize Structure</td><td>Integration</td></tr><tr><td><strong>I-18</strong></td><td>Team Review & Sign-Off</td><td>Integration</td></tr></tbody>
+                    <tbody><tr><td><strong>IN-01</strong></td><td>Receive & Secure VDR Access</td><td>Intake</td></tr><tr><td><strong>IN-15</strong></td><td>Distribute Transaction Profile to All Pipelines</td><td>Intake</td></tr><tr><td><strong>L-33</strong></td><td>Prepare Legal & Regulatory Appendices</td><td>Legal</td></tr><tr><td><strong>L-34</strong></td><td>Hand Off Legal Draft + Appendices to Integration</td><td>Legal</td></tr><tr><td><strong>F-41</strong></td><td>Prepare Financial Appendices</td><td>Financial</td></tr><tr><td><strong>F-42</strong></td><td>Hand Off Financial Drafts + Appendices</td><td>Financial</td></tr><tr><td><strong>T-37</strong></td><td>Prepare Operational & ESG Appendices</td><td>Technical</td></tr><tr><td><strong>T-38</strong></td><td>Hand Off Technical Drafts + Appendices</td><td>Technical</td></tr><tr><td><strong>C-32</strong></td><td>Prepare Commercial Handoff Package</td><td>Commercial</td></tr><tr><td><strong>C-33</strong></td><td>Hand Off Commercial Drafts to Integration</td><td>Commercial</td></tr><tr><td><strong>I-07</strong></td><td>Merge All Sections into Single Document</td><td>Integration</td></tr><tr><td><strong>I-14</strong></td><td>Integrate Appendices & Finalize Structure</td><td>Integration</td></tr><tr><td><strong>I-17</strong></td><td>Prepare Submission Package & Checklist</td><td>Integration</td></tr><tr><td><strong>I-18</strong></td><td>Team Review & Sign-Off</td><td>Integration</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -2160,12 +2167,11 @@ flowchart TD
                 </div>
                 <div class="legend-card">
                     <h4>Task Types</h4>
-                    <div class="legend-item"><span class="legend-swatch" style="background:#4CAF50"></span>Action (86)</div>
-                    <div class="legend-item"><span class="legend-swatch" style="background:#FFC107"></span>Verify (81)</div>
-                    <div class="legend-item"><span class="legend-swatch" style="background:#CE93D8"></span>Decision (23)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#4CAF50"></span>Action (85)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#FFC107"></span>Verify (82)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#CE93D8"></span>Decision (27)</div>
                     <div class="legend-item"><span class="legend-swatch" style="background:#EF9A9A"></span>Skip (23)</div>
-                    <div class="legend-item"><span class="legend-swatch" style="background:#FF7043"></span>Handoff (14)</div>
-                    <div class="legend-item"><span class="legend-swatch" style="background:#26A69A"></span>Sync (4)</div>
+                    <div class="legend-item"><span class="legend-swatch" style="background:#FF7043"></span>Handoff and sign-off (14)</div>
                 </div>
                 <div class="legend-card" style="grid-column:1/-1;">
                     <h4>Sync Points (7)</h4>
