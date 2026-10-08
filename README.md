@@ -1,14 +1,12 @@
-# IC Memo Production Pipeline
+# IC Memo Production Process (v2)
 
 Live map at https://mindtensorml.github.io/ic-memo-creation/
 
-This map breaks the work behind an infrastructure investment committee memo into 231 tasks. Intake feeds four parallel workstreams (legal and regulatory, financial, technical and ESG, and commercial), and these meet at integration.
+How a deal team turns due diligence on an infrastructure equity or debt investment into a memo the investment committee can decide on. Mapped against the IFC Performance Standards (2012) and the Equator Principles EP4 (2020), with integrity due diligence anchored to IFC and EBRD practice and FATF.
 
-- Each task is tagged. 85 a model can do alone (extract, analyze, draft), 82 are checks a model drafts and a person reviews, 14 stay with people, 27 are decision points and 23 are skip paths.
-- Almost every model action is matched by a check.
-- 7 sync points pass results between workstreams, for example concession terms from legal to financial and the CAPEX plan from technical to financial.
-- The decision points are answered from the deal profile set at intake, and the skip paths record why a track was dropped. A typical deal runs about 155 to 195 tasks.
+- 7 phases and 1 subprocess, with 216 tasks and 31 decision gates. Intake and screening feed four parallel workstreams. They cover legal and integrity, financial, technical with E&S and climate, and commercial with impact. They pass results at 11 sync points and meet at integration.
+- Every task and gate has a named owner and cites the standard that speaks to it, or is marked practitioner practice.
+- 70 tasks a model can run with the owner accountable, 129 a model drafts and the owner signs, and 17 stay with people. People make every scoping call, every judgement on counterparties and communities, and the recommendation. The committee decides.
+- 23 skip paths are labelled exits from owned gates, and each skip is logged for the committee.
 
-The tags are design estimates of what a model can do, not measured automation rates.
-
-Built by Caesar Rana, CFA, at SpaceXAI and shared with permission. The map describes a general method and contains no client data. See all the maps at https://mindtensorml.github.io/
+Built by Caesar Rana, CFA, APMG Certified PPP Professional (CP3P), at SpaceXAI and shared with permission. Revised in October 2026. The original map is archived in `v1/`. The map describes a general method and contains no client data. The tags are design estimates of what a frontier model could do with the owner accountable, not measured results. See all the maps at https://mindtensorml.github.io/
